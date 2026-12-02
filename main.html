@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Teacher Tasha, experienced English teacher in Osaka, Japan. Teaching children, teenagers and adults, including business and science English.">
+  <meta name="theme-color" content="#173b72">
+  <title>Teacher Tasha | English Teacher in Osaka</title>
+  <style>
+    :root {
+      --red: #d93645;
+      --blue: #174a8b;
+      --navy: #142b4b;
+      --ink: #263449;
+      --muted: #617087;
+      --paper: #fffdf9;
+      --pale-blue: #edf4fb;
+      --pale-red: #fff0ef;
+      --line: #dce4ed;
+      --white: #fff;
+      --shadow: 0 16px 42px rgba(20, 43, 75, .10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--blue); }
+    .topline { height: 8px; background: linear-gradient(90deg, var(--red) 0 34%, var(--white) 34% 67%, var(--blue) 67%); }
+    .wrap { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      background: var(--navy);
+      color: var(--white);
+      overflow: hidden;
+      position: relative;
+    }
+    header::after {
+      content: "英";
+      position: absolute;
+      right: max(2vw, calc((100vw - 1080px) / 2));
+      top: 8px;
+      font-family: serif;
+      font-size: clamp(150px, 27vw, 310px);
+      line-height: 1;
+      color: rgba(255,255,255,.055);
+      pointer-events: none;
+    }
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 18px; padding: 20px 0; position: relative; z-index: 1;
+    }
+    .brand { color: var(--white); text-decoration: none; font-weight: 800; letter-spacing: .04em; }
+    .navlinks { display: flex; flex-wrap: wrap; gap: 20px; }
+    .navlinks a { color: #e8eff8; text-decoration: none; font-size: .92rem; }
+    .navlinks a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .hero {
+      display: grid; grid-template-columns: 1.35fr .65fr; align-items: center;
+      gap: 42px; padding: 58px 0 72px; position: relative; z-index: 1;
+    }
+    .eyebrow { color: #ffb9bd; font-size: .82rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { margin: 12px 0 10px; font-size: clamp(2.4rem, 6vw, 4.7rem); line-height: 1.04; letter-spacing: -.045em; }
+    .hero h1 span { color: #ff858e; }
+    .jp-line { color: #fff; font-size: clamp(1rem, 2.2vw, 1.25rem); font-weight: 600; margin: 18px 0 12px; }
+    .hero-copy { color: #e1eaf5; max-width: 650px; font-size: 1.08rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 25px; }
+    .btn { display: inline-block; padding: 12px 19px; border-radius: 6px; font-weight: 750; text-decoration: none; }
+    .btn-red { color: var(--white); background: var(--red); }
+    .btn-light { color: var(--navy); background: var(--white); }
+    .portrait {
+      width: min(100%, 300px); aspect-ratio: 4 / 5; object-fit: cover;
+      border: 8px solid rgba(255,255,255,.95); border-radius: 8px;
+      box-shadow: 16px 16px 0 var(--red); justify-self: center;
+      background: #dce7f2;
+    }
+    .photo-placeholder {
+      display: grid; place-items: center; text-align: center; padding: 20px;
+      color: var(--blue); background: repeating-linear-gradient(135deg, #edf4fb, #edf4fb 12px, #e4edf7 12px, #e4edf7 24px);
+      border: 2px dashed #9bb3ce; border-radius: 8px; font-weight: 700;
+    }
+    .portrait.photo-placeholder { width: min(100%, 300px); }
+    section { padding: 70px 0; }
+    section:nth-of-type(even) { background: var(--pale-blue); }
+    .section-kicker { color: var(--red); font-size: .78rem; font-weight: 850; letter-spacing: .15em; text-transform: uppercase; }
+    h2 { color: var(--navy); font-size: clamp(1.8rem, 4vw, 2.65rem); line-height: 1.15; margin: 8px 0 14px; letter-spacing: -.025em; }
+    .intro { color: var(--muted); max-width: 760px; margin: 0 0 30px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { background: var(--white); border: 1px solid var(--line); border-radius: 9px; padding: 22px; box-shadow: 0 5px 18px rgba(20,43,75,.04); }
+    .card .symbol { font-size: 1.6rem; }
+    h3 { color: var(--blue); margin: 8px 0 7px; font-size: 1.1rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .96rem; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 38px; align-items: start; }
+    .method-list { list-style: none; margin: 20px 0 0; padding: 0; }
+    .method-list li { padding: 10px 0 10px 30px; border-bottom: 1px solid var(--line); position: relative; }
+    .method-list li::before { content: "✓"; color: var(--red); font-weight: 900; position: absolute; left: 2px; }
+    .highlight { background: var(--navy); color: var(--white); padding: 28px; border-radius: 9px; }
+    .highlight h3 { color: #ff9ba2; margin-top: 0; }
+    .highlight p { color: #e5edf6; margin-bottom: 0; }
+    .timeline { border-left: 3px solid #c9d8e8; margin: 28px 0 0 7px; padding-left: 24px; }
+    .job { position: relative; padding: 0 0 25px; }
+    .job::before { content: ""; position: absolute; left: -32px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--red); border: 3px solid var(--pale-blue); }
+    .date { color: var(--red); font-size: .83rem; font-weight: 850; letter-spacing: .04em; }
+    .job h3 { margin: 3px 0 2px; }
+    .job p { margin: 0; color: var(--muted); }
+    .tagrow { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
+    .tag { background: var(--pale-red); color: #9d2631; border-radius: 4px; padding: 6px 10px; font-size: .86rem; font-weight: 700; }
+    .qual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .qualification { background: var(--white); padding: 18px; border-left: 4px solid var(--blue); border-radius: 5px; }
+    .qualification strong { display: block; color: var(--navy); }
+    .qualification span { color: var(--muted); font-size: .92rem; }
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .gallery .photo-placeholder { min-height: 220px; }
+    .video-wrap { margin-top: 28px; max-width: 760px; }
+    .video-frame { position: relative; aspect-ratio: 16 / 9; background: var(--navy); border-radius: 8px; overflow: hidden; }
+    .video-frame iframe { width: 100%; height: 100%; border: 0; }
+    .video-note { color: var(--muted); font-size: .88rem; margin-top: 8px; }
+    .contact { background: var(--red); color: var(--white); }
+    .contact h2 { color: var(--white); }
+    .contact .section-kicker { color: #ffe0e2; }
+    .contact p { color: #fff0f0; max-width: 680px; }
+    .contact .btn { background: var(--white); color: var(--red); margin-top: 10px; }
+    footer { background: #10233d; color: #b9c7d8; padding: 20px 0; font-size: .84rem; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 30px, 600px); }
+      nav { align-items: flex-start; flex-direction: column; }
+      .navlinks { gap: 13px; }
+      .hero { grid-template-columns: 1fr; gap: 32px; padding: 38px 0 55px; }
+      .hero-copy { font-size: 1rem; }
+      .portrait { width: min(68%, 240px); justify-self: start; margin-left: 8px; }
+      section { padding: 52px 0; }
+      .cards { grid-template-columns: 1fr; }
+      .two-col, .qual-grid { grid-template-columns: 1fr; gap: 22px; }
+      .gallery { grid-template-columns: 1fr 1fr; }
+      .gallery .photo-placeholder { min-height: 160px; }
+    }
+    @media (max-width: 420px) {
+      .gallery { grid-template-columns: 1fr; }
+      .gallery .photo-placeholder { min-height: 210px; }
+      .navlinks { font-size: .88rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header id="top">
+    <div class="wrap">
+      <nav aria-label="Main navigation">
+        <a class="brand" href="#top">TEACHER TASHA · ENGLISH TEACHER</a>
+        <div class="navlinks">
+          <a href="#approach">Teaching</a>
+          <a href="#experience">Experience</a>
+          <a href="#qualifications">Qualifications</a>
+          <a href="#interests">Languages</a>
+          <a href="#classroom">In the classroom</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+      <div class="hero">
+        <div>
+          <div class="eyebrow">English teacher · Osaka, Japan</div>
+          <h1>English that opens <span>doors.</span></h1>
+          <div class="jp-line">英語を学ぶ楽しさを、一人ひとりに。</div>
+          <p class="hero-copy">
+            Experienced English teacher working with learners of different ages and backgrounds,
+            from kindergarten children to university and vocational-school students.
+            I create active, supportive lessons that help students build practical skills
+            and confidence in using English.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-red" href="#experience">Explore my experience</a>
+            <a class="btn btn-light" href="#contact">About me</a>
+          </div>
+        </div>
+        <!-- Replace this placeholder with: <img class="portrait" src="images/profile.jpg" alt="Portrait of Teacher Tasha"> -->
+        <div class="portrait photo-placeholder">YOUR PORTRAIT<br><small>Replace with images/profile.jpg</small></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="approach">
+      <div class="wrap">
+        <div class="section-kicker">Teaching approach</div>
+        <h2>Flexible lessons. Active learning. Clear goals.</h2>
+        <p class="intro">
+          Students learn in different ways, and a good lesson should reflect that.
+          I combine structured textbook work with communication, pair and group activities,
+          games, discussion and practical tasks, adapting the balance to the students' age,
+          level and learning objectives.
+        </p>
+        <div class="cards">
+          <article class="card">
+            <div class="symbol">👥</div>
+            <h3>All ages and levels</h3>
+            <p>Experience teaching kindergarten children, school students, adults and vocational-school learners, with lessons adjusted to their needs.</p>
+          </article>
+          <article class="card">
+            <div class="symbol">🗣️</div>
+            <h3>Communication first</h3>
+            <p>Speaking practice, pair work, group tasks and guided conversation help students use English, not just study it.</p>
+          </article>
+          <article class="card">
+            <div class="symbol">📚</div>
+            <h3>Varied materials</h3>
+            <p>Confident working with established coursebooks as well as supplementary materials and activities to keep lessons purposeful and engaging.</p>
+          </article>
+        </div>
+        <div class="two-col" style="margin-top:34px">
+          <div>
+            <h3>Methods and lesson formats</h3>
+            <ul class="method-list">
+              <li>Textbook-based lessons and structured progression</li>
+              <li>Communicative Language Teaching (CLT)</li>
+              <li>Role-play, pair work and group activities</li>
+              <li>Guided conversation and practical speaking tasks</li>
+              <li>Business English and workplace communication</li>
+              <li>Science-related English and subject-specific vocabulary</li>
+              <li>Lessons adapted to age, level and class objectives</li>
+            </ul>
+          </div>
+          <aside class="highlight">
+            <h3>Confident classroom management</h3>
+            <p>I use clear instructions, varied activities and an active teaching style to maintain students' attention, encourage participation and keep lessons organised. My experience across different age groups has taught me to adjust my approach to the dynamics of each class.</p>
+          </aside>
+        </div>
+        <div class="tagrow" aria-label="Coursebooks">
+          <span class="tag">Headway</span>
+          <span class="tag">New Headway</span>
+          <span class="tag">Face2Face</span>
+          <span class="tag">Speakout</span>
+          <span class="tag">Real Life</span>
+          <span class="tag">Montessori ESL training</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="wrap">
+        <div class="section-kicker">Professional experience</div>
+        <h2>Teaching across countries and classrooms.</h2>
+        <p class="intro">
+          My teaching experience spans Japan, Ukraine and China, and includes science English,
+          business English, public-school education and early-years English teaching.
+        </p>
+        <div class="timeline">
+          <article class="job">
+            <div class="date">APRIL 2026 – PRESENT · OSAKA, JAPAN</div>
+            <h3>Science English Instructor · Manabio</h3>
+            <p>Teaching English in a science-focused learning environment.</p>
+          </article>
+          <article class="job">
+            <div class="date">APRIL 2024 – PRESENT · OSAKA, JAPAN</div>
+            <h3>Business English Teacher · O-HARA Sports & Bridal Beauty College</h3>
+            <p>Teaching business English to vocational-school students.</p>
+          </article>
+          <article class="job">
+            <div class="date">SEPTEMBER 2021 – MAY 2024 · DNIPRO, UKRAINE</div>
+            <h3>English Teacher · Public School No. 98</h3>
+            <p>Public-school English teaching. Reference letter available.</p>
+          </article>
+          <article class="job">
+            <div class="date">MAY 2018 – JULY 2021 · CHINA</div>
+            <h3>English Teacher · Various Kindergartens</h3>
+            <p>Teaching English to young learners. Reference letter available.</p>
+          </article>
+          <article class="job">
+            <div class="date">MARCH 2013 – JUNE 2015 · DNIPRO, UKRAINE</div>
+            <h3>English Teacher · Sunday School of English</h3>
+            <p>English teaching at a school now known as American-English School.</p>
+          </article>
+          <article class="job">
+            <div class="date">SEPTEMBER 2011 – APRIL 2018 · DNIPRO, UKRAINE</div>
+            <h3>Research and Academic Career · Institute of Gastroenterology, National Academy of Medical Sciences of Ukraine</h3>
+            <p>Progressed from Junior Research Assistant to Assistant Professor. Continued working remotely from 2018.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="qualifications">
+      <div class="wrap">
+        <div class="section-kicker">Education and qualifications</div>
+        <h2>A combination of language, science and teaching.</h2>
+        <p class="intro">
+          My academic background in English philology and medicine gives me a broad perspective
+          and a particular strength in explaining complex ideas clearly.
+        </p>
+        <div class="qual-grid">
+          <div class="qualification">
+            <strong>English Language and World Literature</strong>
+            <span>Oles Honchar Dnipropetrovsk National University, Ukraine · 2015–2018</span>
+          </div>
+          <div class="qualification">
+            <strong>Medicine · PhD</strong>
+            <span>Oles Honchar Dnipropetrovsk National University, Ukraine · 2002–2008; PhD awarded 2016</span>
+          </div>
+          <div class="qualification">
+            <strong>Japanese Language Studies</strong>
+            <span>MERIC Japanese Language School, Osaka · 2022–2023</span>
+          </div>
+          <div class="qualification">
+            <strong>Summer English Institute</strong>
+            <span>Trinity Western University, British Columbia, Canada · July 2016</span>
+          </div>
+          <div class="qualification">
+            <strong>ESL in Montessori Training</strong>
+            <span>International Montessori Teaching Institute, Beijing</span>
+          </div>
+          <div class="qualification">
+            <strong>English Teacher Qualification</strong>
+            <span>State diploma, 2018; two-year translator training</span>
+          </div>
+        </div>
+        <div class="tagrow">
+          <span class="tag">JLPT N2 · 日本語能力試験 N2</span>
+          <span class="tag">Ukrainian · Native</span>
+          <span class="tag">English · Professional</span>
+          <span class="tag">Japanese · N2</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="interests">
+      <div class="wrap">
+        <div class="section-kicker">Beyond the classroom</div>
+        <h2>A lifelong interest in languages and cultures.</h2>
+        <p class="intro">
+          Learning languages has always been one of my interests. Ukrainian is my native language,
+          I use English in everyday life, and I have studied Japanese, German, Chinese and Polish.
+          I completed two years of translator training, and my own experience as a language learner
+          helps me understand the challenges and rewards of learning a new language.
+        </p>
+        <div class="tagrow">
+          <span class="tag">Ukrainian · Native</span>
+          <span class="tag">English</span>
+          <span class="tag">Japanese · JLPT N2</span>
+          <span class="tag">German · studied</span>
+          <span class="tag">Chinese · studied</span>
+          <span class="tag">Polish · studied</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="classroom">
+      <div class="wrap">
+        <div class="section-kicker">A glimpse into my lessons</div>
+        <h2>Learning by doing.</h2>
+        <p class="intro">A few photos and a short sample video can help you see my teaching style and classroom atmosphere.</p>
+        <div class="gallery">
+          <!-- Replace each placeholder with an image, for example:
+          <img src="images/class-1.jpg" alt="English lesson activity" style="width:100%;height:100%;object-fit:cover;border-radius:8px">
+          -->
+          <div class="photo-placeholder">CLASSROOM PHOTO 1<br><small>images/class-1.jpg</small></div>
+          <div class="photo-placeholder">CLASSROOM PHOTO 2<br><small>images/class-2.jpg</small></div>
+          <div class="photo-placeholder">CLASSROOM PHOTO 3<br><small>images/class-3.jpg</small></div>
+        </div>
+        <div class="video-wrap">
+          <h3>Sample teaching video</h3>
+          <div class="video-frame">
+            <!-- Replace YOUTUBE_VIDEO_ID with the ID of your unlisted YouTube video. -->
+            <iframe src="https://www.youtube-nocookie.com/embed/YOUTUBE_VIDEO_ID" title="Sample English teaching video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <div class="video-note">The video will appear here after you replace YOUTUBE_VIDEO_ID with your YouTube video ID.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div class="section-kicker">Contact</div>
+        <h2>Let's talk about English education.</h2>
+        <p>Based in Osaka, Japan, and interested in teaching opportunities and educational projects.</p>
+        <p>For contact details, please refer to the business card where you found this page.</p>
+        <p style="font-size:.9rem;margin-top:22px">大阪在住 · 日本語能力試験 N2</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Teacher Tasha · English Teacher</span>
+      <span>Osaka, Japan · 英語教育</span>
+    </div>
+  </footer>
+</body>
+</html>
